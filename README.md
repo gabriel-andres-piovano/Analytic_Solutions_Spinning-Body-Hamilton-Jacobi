@@ -1,4 +1,7 @@
 # Analytic_Solutions_Spinning-Body-Hamilton-Jacobi
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24003469.svg)](https://doi.org/10.5281/zenodo.24003469)
+
 Code for the computation of the analytic solutions to the nearly-equatorial motion of a test particle with precessing spin in Kerr spacetime. The solutions are valid up to linear order in the spin for eccentric and homoclinic orbits.
 Companion repo of "Piovano" arXiv:2510.09597 (https://arxiv.org/abs/2510.09597 ) and "Piovano" arXiv:2603.04682 (https://arxiv.org/abs/2603.04682 ) 
 
