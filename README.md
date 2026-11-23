@@ -7,11 +7,11 @@ Companion repo of "Piovano" arXiv:2510.09597 (https://arxiv.org/abs/2510.09597 )
 
 Mathematica files
 - ```AnalyticSpinOrbitsHamiltonJacobi.wl```: the package includes the analytic spin corrections to nearly equatorial periodic orbits, homoclinic orbits, and bound plunges.
+- ```AnalyticSpinOrbitsHamiltonJacobiSpectral.wl```: the package includes the numerical spin corrections to nearly equatorial periodic orbits constructed via Fourier series
   
 Mathematica files - "Periodic_homoclinic orbits" folder
 - ```Spin_corrections_to_orbits_near_equatorial_motion.nb```: presents the functions available in the package ```AnalyticSpinOrbitsHamiltonJacobi.wl``` for periodic and homoclinic motion.
-- ```SpinningTrajectory.wl```: Mathematica package from the GitHub repo https://github.com/vskoupy/KerrSpinningFluxes of Viktor Skoupy. This package contains some of the code used in PRD 108, 044041 (https://journals.aps.org/prd/abstract/10.1103/PhysRevD.108.044041 ) (see arXiv:https://arxiv.org/abs/2303.16798 ). It is used for numerical checks for periodic orbits with the analytic results of arXiv:2510.09597
-- ```Derivatives_geodesic_frequencies_wrt_orbital_elements.nb``` notebook with the derivatives of the geodesic frequencies on the equatorial plane wrt to the constants of motion, radial turning points, or (p,e)
+- ```Derivatives_geodesic_frequencies_wrt_orbital_elements.nb```: notebook with the derivatives of the geodesic frequencies on the equatorial plane wrt to the constants of motion, radial turning points, or (p,e)
   
 Mathematica files - "Boud_plunges" folder
 - ```Spin_corrections_to_orbits_near_equatorial_motion_Bound_Plunge.nb```: presents the functions available in the package ```AnalyticSpinOrbitsHamiltonJacobi.wl``` for bound plunges.
