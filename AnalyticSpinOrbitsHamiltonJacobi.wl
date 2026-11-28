@@ -1,6 +1,6 @@
 (* ::Package:: *)
 
-(* ::Section:: *)
+(* ::Section::Closed:: *)
 (*Begin package*)
 
 
@@ -56,13 +56,28 @@ KerrNearEqSpinOrbitCorrFEHom::usage = "KerrNearEqSpinOrbitCorrFEHom[a, p, e, x] 
 
 
 (* ::Subsubsection::Closed:: *)
-(*R gauge*)
+(*Spin correction: orthogonal component*)
 
 
-KerrNearEqSpinOrbitCorrRPer::usage = "KerrNearEqSpinOrbitCorrRPer[a, p, e, x] calculates the linear corrections to periodic orbits in the fixed eccentricity spin-gauge. The initial radius at \[Lambda]=0 is the geodesic apoastron.";
+KerrNearEqSpinOrbitCorrOrtPer::usage = "KerrNearEqSpinOrbitCorrOrtPer[a, p, e, x] provides the polar orbit due to orthogonal component of the spin for periodic orbits. The initial radius at \[Lambda]=0 is the geodesic apoastron.";
 
 
-KerrNearEqSpinOrbitCorrRHom::usage = "KerrNearEqSpinOrbitCorrRHom[a, p, e, x] calculates the linear corrections to homoclinic orbits.";
+KerrNearEqSpinOrbitCorrOrtHom::usage = "KerrNearEqSpinOrbitCorrOrtHom[a, p, e, x] provides the polar orbit due to orthogonal component of the spin for homoclinic orbits.";
+
+
+KerrNearEqSpinOrbitCorrOrtISCOPlunge::usage = "KerrNearEqSpinOrbitCorrOrtISCOPlunge[a, x] provides the polar orbit due to orthogonal component of the spin for ISCO plunges.";
+
+
+KerrNearEqSpinOrbitCorrOrtCritPlunge::usage = "KerrNearEqSpinOrbitCorrOrtCritPlunge[a, p, e, x] provides the polar orbit due to orthogonal component of the spin for critical plunges.";
+
+
+KerrNearEqSpinOrbitCorrOrtPlunge::usage = "KerrNearEqSpinOrbitCorrOrtPlunge[a, p, e, x] provides the polar orbit due to orthogonal component of the spin for generic plunges.";
+
+
+KerrNearEqSpinOrbitCorrOrtPlungeBoundOrbit::usage = "KerrNearEqSpinOrbitCorrOrtPlungeBoundOrbit[a, p, e, x] provides the polar orbit due to orthogonal component of the spin for plunges related to bound orbits.";
+
+
+KerrNearEqSpinOrbitCorrOrtPlungeBoundOrbitDoubleRoot::usage = "KerrNearEqSpinOrbitCorrOrtPlungeBoundOrbitDoubleRoot[a, p, x] provides the polar orbit due to orthogonal component of the spin for plunges related to bound orbits with a double root.";
 
 
 (* ::Subsection::Closed:: *)
@@ -3234,7 +3249,7 @@ KerrNearEqSpinOrbitCorr\[Delta]IBCO[a_, x_]:=Module[{EEg,Lzg,\[Delta]EE,\[Delta]
 
 
 (* ::Chapter::Closed:: *)
-(*Back-end: spin corrections to the orbit *)
+(*Back-end: spin corrections to the orbit*)
 
 
 (* ::Section::Closed:: *)
@@ -7624,7 +7639,7 @@ d\[Phi]drfunPlungeBoundOrbitPartialExp[r_,a_,S_,p_,e_,x_]:=1/drd\[Lambda]funPlun
 (*Bound solutions*)
 
 
-KerrNearEqSpinOrbitCorrFTPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]zg,\[CapitalUpsilon]\[Phi]g,\[CapitalUpsilon]p,\[Delta]EE,\[Delta]Lz,\[CapitalUpsilon]ts,\[CapitalUpsilon]rs,\[CapitalUpsilon]zs,\[CapitalUpsilon]\[Phi]s},
+KerrNearEqSpinOrbitCorrFTPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]\[Phi]g,\[Delta]EE,\[Delta]Lz,\[CapitalUpsilon]ts,\[CapitalUpsilon]rs,\[CapitalUpsilon]zs,\[CapitalUpsilon]\[Phi]s},
 	(* geodesic constants of motion *)
 	EEg=EEgfun[a,p,e,x];
 	Lzg=Lzgfun[a,p,e,x];
@@ -7632,9 +7647,7 @@ KerrNearEqSpinOrbitCorrFTPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]t
 	(* geodesic frequencies *)
 	\[CapitalUpsilon]tg=\[CapitalUpsilon]tgrfun[a,p,e,x]+\[CapitalUpsilon]tgzfun[a,p,e,x];
 	\[CapitalUpsilon]rg=\[CapitalUpsilon]rgfun[a,p,e,x];
-	\[CapitalUpsilon]zg=\[CapitalUpsilon]zgfun[a,p,e,x];
 	\[CapitalUpsilon]\[Phi]g=\[CapitalUpsilon]\[Phi]grfun[a,p,e,x]+\[CapitalUpsilon]\[Phi]gzfun[a,p,e,x];
-	\[CapitalUpsilon]p=\[CapitalUpsilon]pfun[a,p,e,x];
 	
 	(* spin correction constants of motion *)
 	\[Delta]EE=\[Delta]EEfunFT[a,p,e,x];
@@ -7652,12 +7665,10 @@ KerrNearEqSpinOrbitCorrFTPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]t
 	 "Lzg"->Lzg,
 	 "Es"->RealSign[x]*\[Delta]EE,
 	 "Jzs"->RealSign[x]*\[Delta]Lz,
-	 "MinoFrequenciesGeo"->{\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]zg,\[CapitalUpsilon]\[Phi]g},
-	 "BLFrequenciesGeo"->{\[CapitalUpsilon]rg/\[CapitalUpsilon]tg,\[CapitalUpsilon]zg/\[CapitalUpsilon]tg,\[CapitalUpsilon]\[Phi]g/\[CapitalUpsilon]tg},
+	 "MinoFrequenciesGeo"->{\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]\[Phi]g},
+	 "BLFrequenciesGeo"->{\[CapitalUpsilon]rg/\[CapitalUpsilon]tg,\[CapitalUpsilon]\[Phi]g/\[CapitalUpsilon]tg},
 	 "MinoFrequenciesCorrection"->RealSign[x]*{\[CapitalUpsilon]ts,\[CapitalUpsilon]rs,\[CapitalUpsilon]\[Phi]s},
 	 "BLFrequenciesCorrection"->RealSign[x]*{\[CapitalUpsilon]rs/\[CapitalUpsilon]tg-\[CapitalUpsilon]rg/\[CapitalUpsilon]tg^2*\[CapitalUpsilon]ts,\[CapitalUpsilon]\[Phi]s/\[CapitalUpsilon]tg-\[CapitalUpsilon]\[Phi]g/\[CapitalUpsilon]tg^2*\[CapitalUpsilon]ts},
-	 "MinoPrecessionFrequency"->\[CapitalUpsilon]p,
-	 "BLPrecessionFrequency"->\[CapitalUpsilon]p/\[CapitalUpsilon]tg,
 	  (*Keys purely oscillatory part geodesic coordinate time and azimuthal trajectory*)
 	 "\[CapitalDelta]trg"->Function[{wr},tgICr2gfun[wr,a,p,e,x]],
 	 "\[CapitalDelta]\[Phi]rg"->Function[{wr},\[Phi]gICr2gfun[wr,a,p,e,x]],
@@ -7670,8 +7681,6 @@ KerrNearEqSpinOrbitCorrFTPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]t
 	 (*Keys corrections trajectory*)
 	 "\[CapitalDelta]\[Delta]tpar"->Function[{wr},RealSign[x]*\[Delta]tfunFTPerPar[wr,a,p,e,x]],
 	 "\[Delta]rpar"->Function[{wr},RealSign[x]*\[Delta]rfunFTPerPar[wr,a,p,e,x]],
-	 "\[Psi]p"->Function[{wr},\[Psi]pICr2g[wr,a,p,e,x]],
-	 "\[Delta]zort"->Function[{wr},\[Delta]zfunICr2gPer[wr,a,p,e,x]],
 	 "\[CapitalDelta]\[Delta]\[Phi]par"->Function[{wr},RealSign[x]*\[Delta]\[Phi]funFTPerPar[wr,a,p,e,x]],
 	 (*Keys corrections velocities*)
 	 "\[Delta]vtpar"->Function[{wr},RealSign[x]*\[Delta]vtfunFTPerPar[wr,a,p,e,x]],
@@ -7693,7 +7702,7 @@ KerrNearEqSpinOrbitCorrFTPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]t
 (*Bound solutions*)
 
 
-KerrNearEqSpinOrbitCorrFCPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]zg,\[CapitalUpsilon]\[Phi]g,\[CapitalUpsilon]p,\[CapitalUpsilon]ts,\[CapitalUpsilon]rs,\[CapitalUpsilon]zs,\[CapitalUpsilon]\[Phi]s,\[Delta]r1,\[Delta]r2},
+KerrNearEqSpinOrbitCorrFCPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]zg,\[CapitalUpsilon]\[Phi]g,\[CapitalUpsilon]ts,\[CapitalUpsilon]rs,\[CapitalUpsilon]\[Phi]s,\[Delta]r1,\[Delta]r2},
 	(* geodesic constants of motion *)
 	EEg=EEgfun[a,p,e,x];
 	Lzg=Lzgfun[a,p,e,x];
@@ -7701,9 +7710,7 @@ KerrNearEqSpinOrbitCorrFCPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]t
 	(* geodesic frequencies *)
 	\[CapitalUpsilon]tg=\[CapitalUpsilon]tgrfun[a,p,e,x]+\[CapitalUpsilon]tgzfun[a,p,e,x];
 	\[CapitalUpsilon]rg=\[CapitalUpsilon]rgfun[a,p,e,x];
-	\[CapitalUpsilon]zg=\[CapitalUpsilon]zgfun[a,p,e,x];
 	\[CapitalUpsilon]\[Phi]g=\[CapitalUpsilon]\[Phi]grfun[a,p,e,x]+\[CapitalUpsilon]\[Phi]gzfun[a,p,e,x];
-	\[CapitalUpsilon]p=\[CapitalUpsilon]pfun[a,p,e,x];
 	   
 	(* spin corrections radial and polar frequencies *)
 	\[CapitalUpsilon]rs=\[Delta]\[CapitalUpsilon]rfunFC[a,p,e,x];
@@ -7725,12 +7732,10 @@ KerrNearEqSpinOrbitCorrFCPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]t
 	 "\[Delta]p"->RealSign[x]*(1/2((1-e)^2*\[Delta]r1+(1+e)^2*\[Delta]r2)),
 	 "\[Delta]e"->RealSign[x]*((1-e^2)((1-e)\[Delta]r1-\[Delta]r2-e*\[Delta]r2))/(2p),
 	 (*Shift frequencies*)
-	 "MinoFrequenciesGeo"->{\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]zg,\[CapitalUpsilon]\[Phi]g},
-	 "BLFrequenciesGeo"->{\[CapitalUpsilon]rg/\[CapitalUpsilon]tg,\[CapitalUpsilon]zg/\[CapitalUpsilon]tg,\[CapitalUpsilon]\[Phi]g/\[CapitalUpsilon]tg},
+	 "MinoFrequenciesGeo"->{\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]\[Phi]g},
+	 "BLFrequenciesGeo"->{\[CapitalUpsilon]rg/\[CapitalUpsilon]tg,\[CapitalUpsilon]\[Phi]g/\[CapitalUpsilon]tg},
 	 "MinoFrequenciesCorrection"->RealSign[x]*{\[CapitalUpsilon]ts,\[CapitalUpsilon]rs,\[CapitalUpsilon]\[Phi]s},
 	 "BLFrequenciesCorrection"->{RealSign[x]*\[CapitalUpsilon]rs/\[CapitalUpsilon]tg-\[CapitalUpsilon]rg/\[CapitalUpsilon]tg^2*\[CapitalUpsilon]ts,\[CapitalUpsilon]\[Phi]s/\[CapitalUpsilon]tg-\[CapitalUpsilon]\[Phi]g/\[CapitalUpsilon]tg^2*\[CapitalUpsilon]ts},
-	 "MinoPrecessionFrequency"->\[CapitalUpsilon]p,
-	 "BLPrecessionFrequency"->\[CapitalUpsilon]p/\[CapitalUpsilon]tg,
 	  (*Keys purely oscillatory part geodesic coordinate time and azimuthal trajectory*)
 	 "\[CapitalDelta]trg"->Function[{wr},tgICr2gfun[wr,a,p,e,x]],
 	 "\[CapitalDelta]\[Phi]rg"->Function[{wr},\[Phi]gICr2gfun[wr,a,p,e,x]],
@@ -7743,8 +7748,6 @@ KerrNearEqSpinOrbitCorrFCPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]t
 	 (*Keys corrections trajectory*)
 	 "\[CapitalDelta]\[Delta]tpar"->Function[{wr},RealSign[x]*\[Delta]tfunFCPerPar[wr,a,p,e,x]],
 	 "\[Delta]rpar"->Function[{wr},RealSign[x]*\[Delta]rfunFCPerPar[wr,a,p,e,x]],
-	 "\[Psi]p"->Function[{wr},\[Psi]pICr2g[wr,a,p,e,x]],
-	 "\[Delta]zort"->Function[{wr},\[Delta]zfunICr2gPer[wr,a,p,e,x]],
 	 "\[CapitalDelta]\[Delta]\[Phi]par"->Function[{wr},\[Delta]\[Phi]funFCPerPar[wr,a,p,e,x]],
 	 (*Keys corrections velocities*)
 	 "\[Delta]vtpar"->Function[{wr},RealSign[x]*\[Delta]vtfunFCPerPar[wr,a,p,e,x]],
@@ -7766,16 +7769,14 @@ KerrNearEqSpinOrbitCorrFCPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]t
 (*Bound solutions*)
 
 
-KerrNearEqSpinOrbitCorrFFPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[Delta]r1,\[Delta]r2,\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]zg,\[CapitalUpsilon]\[Phi]g,\[CapitalUpsilon]p,\[Delta]EE,\[Delta]Lz,\[CapitalUpsilon]ts,\[CapitalUpsilon]rs,\[CapitalUpsilon]zs,\[CapitalUpsilon]\[Phi]s},
+KerrNearEqSpinOrbitCorrFFPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[Delta]r1,\[Delta]r2,\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]\[Phi]g,\[Delta]EE,\[Delta]Lz,\[CapitalUpsilon]ts,\[CapitalUpsilon]rs,\[CapitalUpsilon]zs,\[CapitalUpsilon]\[Phi]s},
 	(* geodesic constants of motion *)
 	EEg=EEgfun[a,p,e,x];
 	Lzg=Lzgfun[a,p,e,x];	
 	(* geodesic frequencies *)
 	\[CapitalUpsilon]tg=\[CapitalUpsilon]tgrfun[a,p,e,x]+\[CapitalUpsilon]tgzfun[a,p,e,x];
 	\[CapitalUpsilon]rg=\[CapitalUpsilon]rgfun[a,p,e,x];
-	\[CapitalUpsilon]zg=\[CapitalUpsilon]zgfun[a,p,e,x];
 	\[CapitalUpsilon]\[Phi]g=\[CapitalUpsilon]\[Phi]grfun[a,p,e,x]+\[CapitalUpsilon]\[Phi]gzfun[a,p,e,x];
-	\[CapitalUpsilon]p=\[CapitalUpsilon]pfun[a,p,e,x];	
 	(* spin correction constants of motion *)
 	{\[Delta]r1,\[Delta]r2}=\[Delta]turnpointsfunFF[a,p,e,x];
 	\[Delta]EE=\[Delta]EEfunFT[a,p,e,x]+dEgdr1gfun[a,p,e,x]\[Delta]r1+dEgdr2gfun[a,p,e,x]\[Delta]r2;
@@ -7796,12 +7797,10 @@ KerrNearEqSpinOrbitCorrFFPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[Delta]r1,\[Delta
 	 "\[Delta]p"->RealSign[x]*(1/2((1-e)^2*\[Delta]r1+(1+e)^2*\[Delta]r2)),
 	 "\[Delta]e"->RealSign[x]*((1-e^2)((1-e)\[Delta]r1-\[Delta]r2-e*\[Delta]r2))/(2p),
 	 (*Shift frequencies*)
-	 "MinoFrequenciesGeo"->{\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]zg,\[CapitalUpsilon]\[Phi]g},
-	 "BLFrequenciesGeo"->{\[CapitalUpsilon]rg/\[CapitalUpsilon]tg,\[CapitalUpsilon]zg/\[CapitalUpsilon]tg,\[CapitalUpsilon]\[Phi]g/\[CapitalUpsilon]tg},
+	 "MinoFrequenciesGeo"->{\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]\[Phi]g},
+	 "BLFrequenciesGeo"->{\[CapitalUpsilon]rg/\[CapitalUpsilon]tg,\[CapitalUpsilon]\[Phi]g/\[CapitalUpsilon]tg},
 	 "MinoFrequenciesCorrection"->RealSign[x]*{\[CapitalUpsilon]ts,\[CapitalUpsilon]rs,\[CapitalUpsilon]\[Phi]s},
 	 "BLFrequenciesCorrection"->RealSign[x]*{\[CapitalUpsilon]rs/\[CapitalUpsilon]tg-\[CapitalUpsilon]rg/\[CapitalUpsilon]tg^2*\[CapitalUpsilon]ts,\[CapitalUpsilon]\[Phi]s/\[CapitalUpsilon]tg-\[CapitalUpsilon]\[Phi]g/\[CapitalUpsilon]tg^2*\[CapitalUpsilon]ts},
-	 "MinoPrecessionFrequency"->\[CapitalUpsilon]p,
-	 "BLPrecessionFrequency"->\[CapitalUpsilon]p/\[CapitalUpsilon]tg,
 	 (*Keys purely oscillatory part geodesic coordinate time and azimuthal trajectory*)
 	 "\[CapitalDelta]trg"->Function[{wr},tgICr1gfun[wr,a,p,e,x]],
 	 "\[CapitalDelta]\[Phi]rg"->Function[{wr},\[Phi]gICr1gfun[wr,a,p,e,x]],
@@ -7817,10 +7816,6 @@ KerrNearEqSpinOrbitCorrFFPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[Delta]r1,\[Delta
 	 "\[Delta]tOfrpar"->Function[{r},RealSign[x]*\[Delta]tfunOfrFFPerPar[r,a,p,e,x,{\[Delta]r1,\[Delta]r2}]],
 	 "\[Delta]rpar"->Function[{wr},RealSign[x]*\[Delta]rfunFFPerPar[wr,a,p,e,x,{\[Delta]r1,\[Delta]r2}]],
 	 "\[Delta]rOfrpar"->Function[{r},RealSign[x]*\[Delta]rfunOfrFFPerPar[r,a,p,e,x,{\[Delta]r1,\[Delta]r2}]],
-	 "\[Psi]p"->Function[{wr},RealSign[x]*\[Psi]pICr1g[wr,a,p,e,x]],
-	 "\[Psi]pOfr"->Function[{r},RealSign[x]*\[Psi]pOfrICr1g[r,a,p,e,x]],
-	 "\[Delta]zort"->Function[{wr},\[Delta]zfunICr1gPer[wr,a,p,e,x]],
-	 "\[Delta]zOfrort"->Function[{r},\[Delta]zfunOfrICr1gPer[r,a,p,e,x]],
 	 "\[CapitalDelta]\[Delta]\[Phi]par"->Function[{wr},RealSign[x]*\[Delta]\[Phi]funFFPerPar[wr,a,p,e,x,{\[Delta]r1,\[Delta]r2}]],
 	 "\[Delta]\[Phi]Ofrpar"->Function[{r},RealSign[x]*\[Delta]\[Phi]funOfrFFPerPar[r,a,p,e,x,{\[Delta]r1,\[Delta]r2}]],
 	 (*Keys corrections velocities*)
@@ -7846,16 +7841,14 @@ KerrNearEqSpinOrbitCorrFFPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[Delta]r1,\[Delta
 (*Bound solutions*)
 
 
-KerrNearEqSpinOrbitCorrFEPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]zg,\[CapitalUpsilon]\[Phi]g,\[CapitalUpsilon]p,\[Delta]EE,\[Delta]Lz,\[CapitalUpsilon]ts,\[CapitalUpsilon]rs,\[CapitalUpsilon]zs,\[CapitalUpsilon]\[Phi]s},
+KerrNearEqSpinOrbitCorrFEPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]\[Phi]g,\[Delta]EE,\[Delta]Lz,\[CapitalUpsilon]ts,\[CapitalUpsilon]rs,\[CapitalUpsilon]\[Phi]s},
 	(* geodesic constants of motion *)
 	EEg=EEgfun[a,p,e,x];
 	Lzg=Lzgfun[a,p,e,x];	
 	(* geodesic frequencies *)
 	\[CapitalUpsilon]tg=\[CapitalUpsilon]tgrfun[a,p,e,x]+\[CapitalUpsilon]tgzfun[a,p,e,x];
 	\[CapitalUpsilon]rg=\[CapitalUpsilon]rgfun[a,p,e,x];
-	\[CapitalUpsilon]zg=\[CapitalUpsilon]zgfun[a,p,e,x];
-	\[CapitalUpsilon]\[Phi]g=\[CapitalUpsilon]\[Phi]grfun[a,p,e,x]+\[CapitalUpsilon]\[Phi]gzfun[a,p,e,x];
-	\[CapitalUpsilon]p=\[CapitalUpsilon]pfun[a,p,e,x];	
+	\[CapitalUpsilon]\[Phi]g=\[CapitalUpsilon]\[Phi]grfun[a,p,e,x]+\[CapitalUpsilon]\[Phi]gzfun[a,p,e,x];	
 	(* spin correction constants of motion *)
 	\[Delta]EE=\[Delta]EEfunFT[a,p,e,x]+dEEdpfun[a,p,e,x]\[Delta]pfunFE[a,p,e,x];
 	\[Delta]Lz=\[Delta]LzfunFT[a,p,e,x]+dLzdpfun[a,p,e,x]\[Delta]pfunFE[a,p,e,x];	  
@@ -7875,12 +7868,10 @@ KerrNearEqSpinOrbitCorrFEPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]t
 	 "\[Delta]p"->RealSign[x]*\[Delta]pfunFE[a,p,e,x],
 	 "\[Delta]e"->0,
 	 (*Shift frequencies*)
-	 "MinoFrequenciesGeo"->{\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]zg,\[CapitalUpsilon]\[Phi]g},
-	 "BLFrequenciesGeo"->{\[CapitalUpsilon]rg/\[CapitalUpsilon]tg,\[CapitalUpsilon]zg/\[CapitalUpsilon]tg,\[CapitalUpsilon]\[Phi]g/\[CapitalUpsilon]tg},
+	 "MinoFrequenciesGeo"->{\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]\[Phi]g},
+	 "BLFrequenciesGeo"->{\[CapitalUpsilon]rg/\[CapitalUpsilon]tg,\[CapitalUpsilon]\[Phi]g/\[CapitalUpsilon]tg},
 	 "MinoFrequenciesCorrection"->RealSign[x]*{\[CapitalUpsilon]ts,\[CapitalUpsilon]rs,\[CapitalUpsilon]\[Phi]s},
 	 "BLFrequenciesCorrection"->RealSign[x]*{\[CapitalUpsilon]rs/\[CapitalUpsilon]tg-\[CapitalUpsilon]rg/\[CapitalUpsilon]tg^2*\[CapitalUpsilon]ts,\[CapitalUpsilon]\[Phi]s/\[CapitalUpsilon]tg-\[CapitalUpsilon]\[Phi]g/\[CapitalUpsilon]tg^2*\[CapitalUpsilon]ts},
-	 "MinoPrecessionFrequency"->\[CapitalUpsilon]p,
-	 "BLPrecessionFrequency"->\[CapitalUpsilon]p/\[CapitalUpsilon]tg,
 	 (*Keys purely oscillatory part geodesic coordinate time and azimuthal trajectory*)
 	 "\[CapitalDelta]trg"->Function[{wr},tgICr1gfun[wr,a,p,e,x]],
 	 "\[CapitalDelta]\[Phi]rg"->Function[{wr},\[Phi]gICr1gfun[wr,a,p,e,x]],
@@ -7896,10 +7887,6 @@ KerrNearEqSpinOrbitCorrFEPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]t
 	 "\[Delta]tOfrpar"->Function[{r},RealSign[x]*\[Delta]tfunOfrFEPerPar[r,a,p,e,x]],
 	 "\[Delta]rpar"->Function[{wr},RealSign[x]*\[Delta]rfunFEPerPar[wr,a,p,e,x]],
 	 "\[Delta]rOfrpar"->Function[{r},RealSign[x]*\[Delta]rfunOfrFEPerPar[r,a,p,e,x]],
-	 "\[Psi]p"->Function[{wr},RealSign[x]*\[Psi]pICr1g[wr,a,p,e,x]],
-	 "\[Psi]pOfr"->Function[{r},RealSign[x]*\[Psi]pOfrICr1g[r,a,p,e,x]],
-	 "\[Delta]zort"->Function[{wr},\[Delta]zfunICr1gPer[wr,a,p,e,x]],
-	 "\[Delta]zOfrort"->Function[{r},\[Delta]zfunOfrICr1gPer[r,a,p,e,x]],
 	 "\[CapitalDelta]\[Delta]\[Phi]par"->Function[{wr},RealSign[x]*\[Delta]\[Phi]funFEPerPar[wr,a,p,e,x]],
 	 "\[Delta]\[Phi]Ofrpar"->Function[{r},RealSign[x]*\[Delta]\[Phi]funOfrFEPerPar[r,a,p,e,x]],
 	 (*Keys corrections velocities*)
@@ -7917,16 +7904,14 @@ KerrNearEqSpinOrbitCorrFEPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]t
 (*Homoclinic solutions*)
 
 
-KerrNearEqSpinOrbitCorrFEHom[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]zg,\[CapitalUpsilon]\[Phi]g,\[CapitalUpsilon]p,\[Delta]EE,\[Delta]Lz,\[CapitalUpsilon]ts,\[CapitalUpsilon]rs,\[CapitalUpsilon]zs,\[CapitalUpsilon]\[Phi]s},
+KerrNearEqSpinOrbitCorrFEHom[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]\[Phi]g,\[Delta]EE,\[Delta]Lz,\[CapitalUpsilon]ts,\[CapitalUpsilon]rs,\[CapitalUpsilon]\[Phi]s},
 	(* geodesic constants of motion *)
 	EEg=EEgfun[a,p,e,x];
 	Lzg=Lzgfun[a,p,e,x];	
 	(* geodesic frequencies *)
 	\[CapitalUpsilon]tg=\[CapitalUpsilon]tgfunLim[a,p,e,x];
 	\[CapitalUpsilon]rg=0;
-	\[CapitalUpsilon]zg=\[CapitalUpsilon]zgfun[a,p,e,x];
 	\[CapitalUpsilon]\[Phi]g=\[CapitalUpsilon]\[Phi]gfunLim[a,p,e,x];
-	\[CapitalUpsilon]p=\[CapitalUpsilon]pfunLim[a,p,e,x];	
 	(* spin correction constants of motion *)
 	\[Delta]EE=\[Delta]EEfunFT[a,p,e,x]+dEEdpfun[a,p,e,x]\[Delta]pfunFE[a,p,e,x];
 	\[Delta]Lz=\[Delta]LzfunFT[a,p,e,x]+dLzdpfun[a,p,e,x]\[Delta]pfunFE[a,p,e,x];	  
@@ -7945,12 +7930,10 @@ KerrNearEqSpinOrbitCorrFEHom[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]t
 	 "\[Delta]p"->RealSign[x]*\[Delta]pfunFE[a,p,e,x],
 	 "\[Delta]e"->0,
 	 (*Shift frequencies*)
-	 "MinoFrequenciesGeo"->{\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]zg,\[CapitalUpsilon]\[Phi]g},
-	 "BLFrequenciesGeo"->{\[CapitalUpsilon]rg/\[CapitalUpsilon]tg,\[CapitalUpsilon]zg/\[CapitalUpsilon]tg,\[CapitalUpsilon]\[Phi]g/\[CapitalUpsilon]tg},
+	 "MinoFrequenciesGeo"->{\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]\[Phi]g},
+	 "BLFrequenciesGeo"->{\[CapitalUpsilon]rg/\[CapitalUpsilon]tg,\[CapitalUpsilon]\[Phi]g/\[CapitalUpsilon]tg},
 	 "MinoFrequenciesCorrection"->RealSign[x]*{\[CapitalUpsilon]ts,\[CapitalUpsilon]\[Phi]s},
 	 "BLFrequenciesCorrection"->RealSign[x]*{\[CapitalUpsilon]\[Phi]s/\[CapitalUpsilon]tg-\[CapitalUpsilon]\[Phi]g/\[CapitalUpsilon]tg^2*\[CapitalUpsilon]ts},
-	 "MinoPrecessionFrequency"->\[CapitalUpsilon]p,
-	 "BLPrecessionFrequency"->\[CapitalUpsilon]p/\[CapitalUpsilon]tg,
 	 "\[Delta]\[CapitalUpsilon]rhat"->\[Delta]\[CapitalUpsilon]rover\[CapitalUpsilon]rgfunLimFE[a,p,e,x],
 	 (*Keys geodesic trajectories*)
 	 "trg"->Function[{r},tgfunHom[r,a,p,e,x]],
@@ -7963,8 +7946,6 @@ KerrNearEqSpinOrbitCorrFEHom[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]t
 	 (*Keys corrections trajectory*)
 	 "\[Delta]tpar"->Function[{r},RealSign[x]*\[Delta]tfunFEHomPar[r,a,p,e,x]],
 	 "\[Delta]rpar"->Function[{r},RealSign[x]*\[Delta]rfunFEHomPar[r,a,p,e,x]],
-	 "\[Psi]p"->Function[{r},\[Psi]pHom[r,a,p,e,x]],
-	 "\[Delta]zort"->Function[{r},\[Delta]zfunHom[r,a,p,e,x]],
 	 "\[Delta]\[Phi]par"->Function[{r},RealSign[x]*\[Delta]\[Phi]funFEHomPar[r,a,p,e,x]],
 	 (*Keys corrections velocities*)
 	 "\[Delta]vtpar"->Function[{r},RealSign[x]*\[Delta]vtfunFEHomPar[r,a,p,e,x]],
@@ -8013,8 +7994,6 @@ KerrNearEqSpinOrbitCorrISCOPlunge[a_, x_]:=Module[{r1g,EEg,Lzg,\[Delta]EE,\[Delt
 	 (*Keys corrections trajectories*)
 	 "\[Delta]tpar"->Function[{r},RealSign[x]*\[Delta]tfunISCOplungePar[r,a,x]],
 	 "\[Delta]rpar"->Function[{r},RealSign[x]*\[Delta]rfunISCOplungePar[r,a,x]],
-	 "\[Psi]p"->Function[{r},\[Psi]pISCOplunge[r,a,x]],
-	 "\[Delta]zort"->Function[{r},\[Delta]zfunISCOplunge[r,a,x]],
 	 "\[Delta]\[Phi]par"->Function[{r},RealSign[x]*\[Delta]\[Phi]funISCOplungePar[r,a,x]],
 	 (*Keys corrections velocities*)
 	 "\[Delta]vtpar"->Function[{r},RealSign[x]*\[Delta]vtfunISCOplungePar[r,a,x]],
@@ -8065,8 +8044,6 @@ KerrNearEqSpinOrbitCorrFECritPlunge[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[Delta]EE,
 	 (*Keys corrections trajectory*)
 	 "\[Delta]tpar"->Function[{r},RealSign[x]*\[Delta]tfunFECritplungePar[r,a,p,e,x]],
 	 "\[Delta]rpar"->Function[{r},RealSign[x]*\[Delta]rfunFECritplungePar[r,a,p,e,x]],
-	 "\[Psi]p"->Function[{r},\[Psi]pCritplunge[r,a,p,e,x]],
-	 "\[Delta]zort"->Function[{r},\[Delta]zfunCritplunge[r,a,p,e,x]],
 	 "\[Delta]\[Phi]par"->Function[{r},RealSign[x]*\[Delta]\[Phi]funFECritplungePar[r,a,p,e,x]],
 	 (*Keys corrections velocities*)
 	 "\[Delta]vtpar"->Function[{r},RealSign[x]*\[Delta]vtfunFECritplungePar[r,a,p,e,x]],
@@ -8124,8 +8101,6 @@ KerrNearEqSpinOrbitCorrFEPlunge[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[Delta]EE,\[De
 	 (*Keys corrections trajectory*)
 	 "\[Delta]tpar"->Function[{r},RealSign[x]*\[Delta]tfunFEPlungePar[r,a,p,e,x]],
 	 "\[Delta]rpar"->Function[{r},RealSign[x]*\[Delta]rfunFEPlungePar[r,a,p,e,x]],
-	 "\[Psi]p"->Function[r,\[Psi]pPlunge[r,a,p,e,x]],
-	 "\[Delta]zort"->Function[{r},\[Delta]zfunPlunge[r,a,p,e,x]],
 	 "\[Delta]\[Phi]par"->Function[{r},RealSign[x]*\[Delta]\[Phi]funFEPlungePar[r,a,p,e,x]],
 	 (*Keys corrections velocities*)
 	 "\[Delta]vtpar"->Function[{r},RealSign[x]*\[Delta]vtfunFEPlungePar[r,a,p,e,x]],
@@ -8173,8 +8148,6 @@ KerrNearEqSpinOrbitCorrFEPlungeBoundOrbit[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[Del
 	 (*Keys corrections trajectory*)
 	 "\[Delta]tpar"->Function[{r},RealSign[x]*\[Delta]tfunFEPlungeBoundOrbitPar[r,a,p,e,x]],
 	 "\[Delta]rpar"->Function[{r},RealSign[x]*\[Delta]rfunFEPlungeBoundOrbitPar[r,a,p,e,x]],
-	 "\[Psi]p"->Function[{r},\[Psi]pPlungeBoundOrbit[r,a,p,e,x]],
-	 "\[Delta]zort"->Function[{r},\[Delta]zfunPlungeBoundOrbit[r,a,p,e,x]],
 	 "\[Delta]\[Phi]par"->Function[{r},RealSign[x]*\[Delta]\[Phi]funFEPlungeBoundOrbitPar[r,a,p,e,x]],
 	 (*Keys corrections velocities*)
 	 "\[Delta]vtpar"->Function[{r},RealSign[x]*\[Delta]vtfunFEPlungeBoundOrbitPar[r,a,p,e,x]],
@@ -8221,8 +8194,6 @@ KerrNearEqSpinOrbitCorrFEPlungeBoundOrbitDoubleRoot[a_, p_, x_]:=Module[{EEg,Lzg
 	 (*Keys corrections trajectory*)
 	 "\[Delta]tpar"->Function[{r},RealSign[x]*\[Delta]tfunFEPlungeBoundOrbitDoubleRootPar[r,a,p,x]],
 	 "\[Delta]rpar"->Function[{r},RealSign[x]*\[Delta]rfunFEPlungeBoundOrbitDoubleRootPar[r,a,p,x]],
-	 "\[Psi]p"->Function[{r},\[Psi]pPlungeBoundOrbitDoubleRoot[r,a,p,x]],
-	 "\[Delta]zort"->Function[{r},\[Delta]zfunPlungeBoundOrbitDoubleRoot[r,a,p,x]],
 	 "\[Delta]\[Phi]par"->Function[{r},RealSign[x]*\[Delta]\[Phi]funFEPlungeBoundOrbitDoubleRootPar[r,a,p,x]],
 	 (*Keys corrections velocities*)
 	 "\[Delta]vtpar"->Function[{r},RealSign[x]*\[Delta]vtfunFEPlungeBoundOrbitDoubleRootPar[r,a,p,x]],
@@ -8343,7 +8314,7 @@ KerrEqFEPlungeBoundOrbitPartialExp[a_, S_, p_, e_,x_]:=Module[{EEg,r1g,r2g,\[Del
 
 
 (* ::Section::Closed:: *)
-(*Near equatorial orbits - regular gauge*)
+(*Near equatorial orbits - orthogonal component of the spin *)
 
 
 (* ::Subsection::Closed:: *)
@@ -8354,69 +8325,30 @@ KerrEqFEPlungeBoundOrbitPartialExp[a_, S_, p_, e_,x_]:=Module[{EEg,r1g,r2g,\[Del
 (*Bound solutions*)
 
 
-KerrNearEqSpinOrbitCorrRPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]zg,\[CapitalUpsilon]\[Phi]g,\[CapitalUpsilon]p,\[Delta]EE,\[Delta]Lz,\[CapitalUpsilon]ts,\[CapitalUpsilon]rs,\[CapitalUpsilon]zs,\[CapitalUpsilon]\[Phi]s},
+KerrNearEqSpinOrbitCorrOrtPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]tg,\[CapitalUpsilon]zg,\[CapitalUpsilon]p},
 	(* geodesic constants of motion *)
 	EEg=EEgfun[a,p,e,x];
 	Lzg=Lzgfun[a,p,e,x];	
 	(* geodesic frequencies *)
 	\[CapitalUpsilon]tg=\[CapitalUpsilon]tgrfun[a,p,e,x]+\[CapitalUpsilon]tgzfun[a,p,e,x];
-	\[CapitalUpsilon]rg=\[CapitalUpsilon]rgfun[a,p,e,x];
 	\[CapitalUpsilon]zg=\[CapitalUpsilon]zgfun[a,p,e,x];
-	\[CapitalUpsilon]\[Phi]g=\[CapitalUpsilon]\[Phi]grfun[a,p,e,x]+\[CapitalUpsilon]\[Phi]gzfun[a,p,e,x];
 	\[CapitalUpsilon]p=\[CapitalUpsilon]pfun[a,p,e,x];	
-	(* spin correction constants of motion *)
-	\[Delta]EE=\[Delta]EEfunFT[a,p,e,x]+dEEdpfun[a,p,e,x]\[Delta]pfunRPer[a,p,e,x]+dEEdefun[a,p,e,x]\[Delta]efunRPer[a,p,e,x];
-	\[Delta]Lz=\[Delta]LzfunFT[a,p,e,x]+dLzdpfun[a,p,e,x]\[Delta]pfunRPer[a,p,e,x]+dLzdefun[a,p,e,x]\[Delta]efunRPer[a,p,e,x];	  
-	(* spin correction radial and polar frequencies *)
-	\[CapitalUpsilon]rs=\[Delta]\[CapitalUpsilon]rfunR[a,p,e,x];
-	\[CapitalUpsilon]ts=\[Delta]\[CapitalUpsilon]tfunR[a,p,e,x];
-	\[CapitalUpsilon]\[Phi]s=\[Delta]\[CapitalUpsilon]\[Phi]funR[a,p,e,x];
 	
 	(*The RealSign serves to match the sign convetion of generic orbits solutions in the limit z->0*)				
 	<|
 	 "OrbitalElements"->{a,p,e,x},
 	 "Eg"->EEg,
 	 "Lzg"->Lzg,
-	 "Es"->RealSign[x]*\[Delta]EE,
-	 "Jzs"->RealSign[x]*\[Delta]Lz,
-	 (*Shift orbital elements*)
-	 "\[Delta]p"->RealSign[x]*\[Delta]pfunRPer[a,p,e,x],
-	 "\[Delta]e"->RealSign[x]*\[Delta]efunRPer[a,p,e,x],
 	 (*Shift frequencies*)
-	 "MinoFrequenciesGeo"->{\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]zg,\[CapitalUpsilon]\[Phi]g},
-	 "BLFrequenciesGeo"->{\[CapitalUpsilon]rg/\[CapitalUpsilon]tg,\[CapitalUpsilon]zg/\[CapitalUpsilon]tg,\[CapitalUpsilon]\[Phi]g/\[CapitalUpsilon]tg},
-	 "MinoFrequenciesCorrection"->RealSign[x]*{\[CapitalUpsilon]ts,\[CapitalUpsilon]rs,\[CapitalUpsilon]\[Phi]s},
-	 "BLFrequenciesCorrection"->RealSign[x]*{\[CapitalUpsilon]rs/\[CapitalUpsilon]tg-\[CapitalUpsilon]rg/\[CapitalUpsilon]tg^2*\[CapitalUpsilon]ts,\[CapitalUpsilon]\[Phi]s/\[CapitalUpsilon]tg-\[CapitalUpsilon]\[Phi]g/\[CapitalUpsilon]tg^2*\[CapitalUpsilon]ts},
+	 "MinoFrequenciesGeo"->{\[CapitalUpsilon]tg,\[CapitalUpsilon]zg},
+	 "BLFrequenciesGeo"->\[CapitalUpsilon]zg/\[CapitalUpsilon]tg,
 	 "MinoPrecessionFrequency"->\[CapitalUpsilon]p,
 	 "BLPrecessionFrequency"->\[CapitalUpsilon]p/\[CapitalUpsilon]tg,
-	 (*Keys purely oscillatory part geodesic coordinate time and azimuthal trajectory*)
-	 "\[CapitalDelta]trg"->Function[{wr},tgICr1gfun[wr,a,p,e,x]],
-	 "\[CapitalDelta]\[Phi]rg"->Function[{wr},\[Phi]gICr1gfun[wr,a,p,e,x]],
-	 (*Keys geodesic radial trajectory*)
-	 "rg"->Function[{wr},rgICr1gfun[wr,a,p,e,x]],
-	 (*Keys geodesic velocities*)
-	 "vtg"->Function[{wr},VtrgICr1gfun[wr,a,p,e,x]],
-	 "vrg"->Function[{wr},drgd\[Lambda]fun[wr,a,p,e,x]],
-	 "vrgOfr"->Function[{r},drgd\[Lambda]funOfr[r,a,p,e,x]],
-	 "v\[Phi]g"->Function[{wr},V\[Phi]rgICr1gfun[wr,a,p,e,x]],
 	 (*Keys corrections trajectory*)
-	 "\[CapitalDelta]\[Delta]tpar"->Function[{wr},RealSign[x]*\[Delta]tfunRPerPar[wr,a,p,e,x]],
-	 "\[Delta]tOfrpar"->Function[{r},RealSign[x]*\[Delta]tfunOfrRPerPar[r,a,p,e,x]],
-	 "\[Delta]rpar"->Function[{wr},RealSign[x]*\[Delta]rfunRPerPar[wr,a,p,e,x]],
-	 "\[Delta]rOfrpar"->Function[{r},RealSign[x]*\[Delta]rfunOfrRPerPar[r,a,p,e,x]],
 	 "\[Psi]p"->Function[{wr},RealSign[x]*\[Psi]pICr1g[wr,a,p,e,x]],
 	 "\[Psi]pOfr"->Function[{r},RealSign[x]*\[Psi]pOfrICr1g[r,a,p,e,x]],
 	 "\[Delta]zort"->Function[{wr},\[Delta]zfunICr1gPer[wr,a,p,e,x]],
-	 "\[Delta]zOfrort"->Function[{r},\[Delta]zfunOfrICr1gPer[r,a,p,e,x]],
-	 "\[CapitalDelta]\[Delta]\[Phi]par"->Function[{wr},RealSign[x]*\[Delta]\[Phi]funRPerPar[wr,a,p,e,x]],
-	 "\[Delta]\[Phi]Ofrpar"->Function[{r},RealSign[x]*\[Delta]\[Phi]funOfrRPerPar[r,a,p,e,x]],
-	 (*Keys corrections velocities*)
-	 "\[Delta]vtpar"->Function[{wr},RealSign[x]*\[Delta]vtfunRPerPar[wr,a,p,e,x]],
-	 "\[Delta]vtOfrpar"->Function[{r},RealSign[x]*\[Delta]vtfunOfrRPerPar[r,a,p,e,x]],
-	 "\[Delta]vrpar"->Function[{wr},RealSign[x]*\[Delta]vrfunRPerPar[wr,a,p,e,x]],
-	 "\[Delta]vrOfrpar"->Function[{r},RealSign[x]*\[Delta]vrfunOfrRPerPar[r,a,p,e,x]],
-	 "\[Delta]v\[Phi]par"->Function[{wr},RealSign[x]*\[Delta]v\[Phi]funRPerPar[wr,a,p,e,x]],
-	 "\[Delta]v\[Phi]Ofrpar"->Function[{r},RealSign[x]*\[Delta]v\[Phi]funOfrRPerPar[r,a,p,e,x]]
+	 "\[Delta]zOfrort"->Function[{r},\[Delta]zfunOfrICr1gPer[r,a,p,e,x]]
 	|>
 ]
 
@@ -8425,58 +8357,49 @@ KerrNearEqSpinOrbitCorrRPer[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]tg
 (*Homoclinic solutions*)
 
 
-KerrNearEqSpinOrbitCorrRHom[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]zg,\[CapitalUpsilon]\[Phi]g,\[CapitalUpsilon]p,\[Delta]EE,\[Delta]Lz,\[CapitalUpsilon]ts,\[CapitalUpsilon]rs,\[CapitalUpsilon]zs,\[CapitalUpsilon]\[Phi]s},
+KerrNearEqSpinOrbitCorrOrtHom[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]tg,\[CapitalUpsilon]zg,\[CapitalUpsilon]p},
 	(* geodesic constants of motion *)
 	EEg=EEgfun[a,p,e,x];
 	Lzg=Lzgfun[a,p,e,x];	
 	(* geodesic frequencies *)
 	\[CapitalUpsilon]tg=\[CapitalUpsilon]tgfunLim[a,p,e,x];
-	\[CapitalUpsilon]rg=0;
 	\[CapitalUpsilon]zg=\[CapitalUpsilon]zgfun[a,p,e,x];
-	\[CapitalUpsilon]\[Phi]g=\[CapitalUpsilon]\[Phi]gfunLim[a,p,e,x];
 	\[CapitalUpsilon]p=\[CapitalUpsilon]pfunLim[a,p,e,x];	
-	(* spin correction constants of motion *)
-	\[Delta]EE=\[Delta]EEfunFT[a,p,e,x]+dEEdpfun[a,p,e,x]\[Delta]pfunRHom[a,p,e,x]+dEEdefun[a,p,e,x]\[Delta]efunRHom[a,p,e,x];
-	\[Delta]Lz=\[Delta]LzfunFT[a,p,e,x]+dLzdpfun[a,p,e,x]\[Delta]pfunRHom[a,p,e,x]+dLzdefun[a,p,e,x]\[Delta]efunRHom[a,p,e,x];	  
-	(* spin correction radial and polar frequencies *)
-	\[CapitalUpsilon]ts=\[Delta]\[CapitalUpsilon]tfunLimR[a,p,e,x];
-	\[CapitalUpsilon]\[Phi]s=\[Delta]\[CapitalUpsilon]\[Phi]funLimR[a,p,e,x];
 	
 	(*The RealSign serves to match the sign convetion of generic orbits solutions in the limit z->0*)
 	<|
 	 "OrbitalElements"->{a,p,e,x},
 	 "Eg"->EEg,
 	 "Lzg"->Lzg,
-	 "Es"->RealSign[x]*\[Delta]EE,
-	 "Jzs"->RealSign[x]*\[Delta]Lz,
-	 (*Shift separatrix*)
-	 "\[Delta]p"->RealSign[x]*\[Delta]pfunRHom[a,p,e,x],
-	 "\[Delta]e"->RealSign[x]*\[Delta]efunRHom[a,p,e,x],
 	 (*Shift frequencies*)
-	 "MinoFrequenciesGeo"->{\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon]zg,\[CapitalUpsilon]\[Phi]g},
-	 "BLFrequenciesGeo"->{\[CapitalUpsilon]rg/\[CapitalUpsilon]tg,\[CapitalUpsilon]zg/\[CapitalUpsilon]tg,\[CapitalUpsilon]\[Phi]g/\[CapitalUpsilon]tg},
-	 "MinoFrequenciesCorrection"->RealSign[x]*{\[CapitalUpsilon]ts,\[CapitalUpsilon]\[Phi]s},
-	 "BLFrequenciesCorrection"->RealSign[x]*{\[CapitalUpsilon]\[Phi]s/\[CapitalUpsilon]tg-\[CapitalUpsilon]\[Phi]g/\[CapitalUpsilon]tg^2*\[CapitalUpsilon]ts},
-	 "MinoPrecessionFrequency"->\[CapitalUpsilon]p,
-	 "BLPrecessionFrequency"->\[CapitalUpsilon]p/\[CapitalUpsilon]tg,
-	 (*Keys geodesic trajectories*)
-	 "trg"->Function[{r},tgfunHom[r,a,p,e,x]],
-	 "\[Phi]rg"->Function[{r},\[Phi]gfunHom[r,a,p,e,x]],
-	 "rg"->Function[{\[Lambda]},rgfunHom[\[Lambda],a,p,e,x]],
-	 (*Keys geodesic velocities*)
-	 "vtg"->Function[{r},Vtrgfun[r,a,p,e,x]],
-	 "vrg"->Function[{r},drgd\[Lambda]funHom[r,a,p,e,x]],
-	 "v\[Phi]g"->Function[{r},V\[Phi]rgfun[r,a,p,e,x]],
+	 "BLPrecessionFrequency"->Function[{r},\[CapitalOmega]pfun[r,a,p,e,x]],
 	 (*Keys corrections trajectory*)
-	 "\[Delta]tpar"->Function[{r},RealSign[x]*\[Delta]tfunRHomPar[r,a,p,e,x]],
-	 "\[Delta]rpar"->Function[{r},RealSign[x]*\[Delta]rfunRHomPar[r,a,p,e,x]],
 	 "\[Psi]p"->Function[{r},\[Psi]pHom[r,a,p,e,x]],
-	 "\[Delta]zort"->Function[{r},\[Delta]zfunHom[r,a,p,e,x]],
-	 "\[Delta]\[Phi]par"->Function[{r},RealSign[x]*\[Delta]\[Phi]funRHomPar[r,a,p,e,x]],
-	 (*Keys corrections velocities*)
-	 "\[Delta]vtpar"->Function[{r},RealSign[x]*\[Delta]vtfunRHomPar[r,a,p,e,x]],
-	 "\[Delta]vrpar"->Function[{r},RealSign[x]*\[Delta]vrfunRHomPar[r,a,p,e,x]],
-	 "\[Delta]v\[Phi]par"->Function[{r},RealSign[x]*\[Delta]v\[Phi]funRHomPar[r,a,p,e,x]]
+	 "\[Delta]zort"->Function[{r},\[Delta]zfunHom[r,a,p,e,x]]
+	|>
+]
+
+
+(* ::Subsubsection::Closed:: *)
+(*ISCO plunge solutions*)
+
+
+KerrNearEqSpinOrbitCorrOrtISCOPlunge[a_, x_]:=Module[{r1g,EEg,Lzg},
+	r1g=ISCOradius[a,x];
+	(* geodesic constants of motion *)
+	EEg=EEgfun[a,r1g,0,x];
+	Lzg=Lzgfun[a,r1g,0,x];	
+	
+	(*The RealSign serves to match the sign convetion of generic orbits solutions in the limit z->0*)    
+	<|
+	 "OrbitalElements"->{a,r1g,x},
+	 "Eg"->EEg,
+	 "Lzg"->Lzg,
+	 (*Shift frequencies*)
+	 "BLPrecessionFrequency"->Function[{r},\[CapitalOmega]pfunISCOplunge[r,a,x]],
+	 (*Keys corrections trajectories*)
+	 "\[Psi]p"->Function[{r},\[Psi]pISCOplunge[r,a,x]],
+	 "\[Delta]zort"->Function[{r},\[Delta]zfunISCOplunge[r,a,x]]
 	|>
 ]
 
@@ -8485,47 +8408,21 @@ KerrNearEqSpinOrbitCorrRHom[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[CapitalUpsilon]tg
 (*Critical plunge solutions*)
 
 
-KerrNearEqSpinOrbitCorrRCritPlunge[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[Delta]EE,\[Delta]Lz},
+KerrNearEqSpinOrbitCorrOrtCritPlunge[a_, p_, e_, x_]:=Module[{EEg,Lzg},
 	(* geodesic constants of motion *)
 	EEg=EEgfun[a,p,e,x];
 	Lzg=Lzgfun[a,p,e,x];	
-	(* spin correction constants of motion *)
-	\[Delta]EE=\[Delta]EEfunFT[a,p,e,x]+dEEdpfun[a,p,e,x]\[Delta]pfunRHom[a,p,e,x]+dEEdefun[a,p,e,x]\[Delta]efunRHom[a,p,e,x];
-	\[Delta]Lz=\[Delta]LzfunFT[a,p,e,x]+dLzdpfun[a,p,e,x]\[Delta]pfunRHom[a,p,e,x]+dLzdefun[a,p,e,x]\[Delta]efunRHom[a,p,e,x];
 	
 	(*The RealSign serves to match the sign convetion of generic orbits solutions in the limit z->0*)		
 	<|
 	 "OrbitalElements"->{a,p,e,x},
 	 "Eg"->EEg,
 	 "Lzg"->Lzg,
-	 "Es"->RealSign[x]*\[Delta]EE,
-	 "Jzs"->RealSign[x]*\[Delta]Lz,
-	 (*Shift separatrix*)
-	 "\[Delta]p"->RealSign[x]*\[Delta]pfunRHom[a,p,e,x],
-	 "\[Delta]e"->RealSign[x]*\[Delta]efunRHom[a,p,e,x],
 	 (*Shift frequencies*)
-	 "BLFrequenciesGeo"->Function[{r},\[CapitalOmega]\[Phi]gfun[r,a,p,e,x]],
-	 "BLFrequenciesCorrection"->Function[{r},RealSign[x]*\[Delta]\[CapitalOmega]\[Phi]funRCritplunge[r,a,p,e,x]],
 	 "BLPrecessionFrequency"->Function[{r},\[CapitalOmega]pfun[r,a,p,e,x]],
-	 "\[Delta]\[CapitalUpsilon]rhat"->RealSign[x]*\[Delta]\[CapitalUpsilon]rover\[CapitalUpsilon]rgfunLimR[a,p,e,x],
-	 (*Keys geodesic trajectories*)
-	 "trg"->Function[{r},tgfunCritplunge[r,a,p,e,x]],
-	 "\[Phi]rg"->Function[{r},\[Phi]gfunCritplunge[r,a,p,e,x]],
-	 "rg"->Function[{\[Lambda]},rgfunCritplunge[\[Lambda],a,p,e,x]],
-	 (*Keys geodesic velocities*)
-	 "vtg"->Function[{r},Vtrgfun[r,a,p,e,x]],
-	 "vrg"->Function[{r},drgd\[Lambda]funHom[r,a,p,e,x]],
-	 "v\[Phi]g"->Function[{r},V\[Phi]rgfun[r,a,p,e,x]],
 	 (*Keys corrections trajectory*)
-	 "\[Delta]tpar"->Function[{r},RealSign[x]*\[Delta]tfunRCritplungePar[r,a,p,e,x]],
-	 "\[Delta]rpar"->Function[{r},RealSign[x]*\[Delta]rfunRCritplungePar[r,a,p,e,x]],
 	 "\[Psi]p"->Function[{r},\[Psi]pCritplunge[r,a,p,e,x]],
-	 "\[Delta]zort"->Function[{r},\[Delta]zfunCritplunge[r,a,p,e,x]],
-	 "\[Delta]\[Phi]par"->Function[{r},RealSign[x]*\[Delta]\[Phi]funRCritplungePar[r,a,p,e,x]],
-	 (*Keys corrections velocities*)
-	 "\[Delta]vtpar"->Function[{r},RealSign[x]*\[Delta]vtfunRCritplungePar[r,a,p,e,x]],
-	 "\[Delta]vrpar"->Function[{r},RealSign[x]*\[Delta]vrfunRCritplungePar[r,a,p,e,x]],
-	 "\[Delta]v\[Phi]par"->Function[{r},RealSign[x]*\[Delta]v\[Phi]funRCritplungePar[r,a,p,e,x]]
+	 "\[Delta]zort"->Function[{r},\[Delta]zfunCritplunge[r,a,p,e,x]]
 	|>
 ]
 
@@ -8534,58 +8431,21 @@ KerrNearEqSpinOrbitCorrRCritPlunge[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[Delta]EE,\
 (*Generic plunge solutions*)
 
 
-KerrNearEqSpinOrbitCorrRPlunge[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[Delta]EE,\[Delta]Lz,r1g,\[Rho]rg,\[Rho]ig,\[Delta]p,\[Delta]e,\[Delta]r1,\[Delta]\[Rho]r,Ar1g,B0},
-	r1g=p/(1-e);
-	\[Rho]rg=p/(1+e);
-	\[Rho]ig=\[Rho]igfun[a,p,e,x];
-	Ar1g=Sqrt[\[Rho]ig^2+(r1g-\[Rho]rg)^2];
-	B0=Sqrt[\[Rho]ig^2+\[Rho]rg^2];
-	
-	\[Delta]p=\[Delta]pfunRPlunge[a,p,e,x];
-	\[Delta]e=\[Delta]efunRPlunge[a,p,e,x];
-	\[Delta]r1=\[Delta]p/(1-e)+p*\[Delta]e/(1-e)^2;
-	\[Delta]\[Rho]r=\[Delta]p/(1+e)-p*\[Delta]e/(1+e)^2;
-	
+KerrNearEqSpinOrbitCorrOrtPlunge[a_, p_, e_, x_]:=Module[{EEg,Lzg},
 	(* geodesic constants of motion *)
 	EEg=EEgfuncc[p,e];
 	Lzg=Lzgfuncc[a,p,e,x];	
-	(* spin correction constants of motion *)
-	\[Delta]EE=\[Delta]EEfuncc[a,p,e,x]+dEEdpfuncc[p,e]\[Delta]p+dEEdefuncc[p,e]\[Delta]e;
-	\[Delta]Lz=\[Delta]Lzfuncc[a,p,e,x]+dLzdpfuncc[a,p,e,x]\[Delta]p+dLzdefuncc[a,p,e,x]\[Delta]e;
 	
 	(*The RealSign serves to match the sign convetion of generic orbits solutions in the limit z->0*)		
 	<|
 	 "OrbitalElements"->{a,p,e,x},
 	 "Eg"->EEg,
 	 "Lzg"->Lzg,
-	 "Es"->RealSign[x]*\[Delta]EE,
-	 "Jzs"->RealSign[x]*\[Delta]Lz,
-	 (*Shift orbital elements*)
-	 "\[Delta]p"->RealSign[x]*\[Delta]p,
-	 "\[Delta]e"->RealSign[x]*\[Delta]e,
 	 (*Shift frequencies*)
-	 "BLFrequenciesGeo"->Function[{r},\[CapitalOmega]\[Phi]gfunPlunge[r,a,p,e,x]],
-	 "BLFrequenciesCorrection"->Function[{r},RealSign[x]*\[Delta]\[CapitalOmega]\[Phi]funRPlunge[r,a,p,e,x]],
 	 "BLPrecessionFrequency"->Function[{r},\[CapitalOmega]pfunPlunge[r,a,p,e,x]],
-	 "\[Delta]\[CapitalUpsilon]rhat"->RealSign[x]*1/2 ((1+B0/Ar1g) \[Delta]r1/r1g-(2(Ar1g+B0)\[Delta]r41funcc[a,p,e,x])/(B0*r1g)+(\[Delta]\[Rho]r(r1g-2\[Rho]rg))/(Ar1g*B0)+(a(2B0^2(Ar1g+B0)-B0*r1g^2+2(2Ar1g+B0)r1g*\[Rho]rg))/(3B0^3*r1g^2)-(2EEg*\[Delta]EE)/(1-EEg^2)),
-	 (*Keys geodesic trajectories*)
-	 "trg"->Function[{r},tgfunPlunge[r,a,p,e,x]],
-	 "\[Phi]rg"->Function[{r},\[Phi]gfunPlunge[r,a,p,e,x]],
-	 "rg"->Function[{\[Lambda]},rgfunPlunge[\[Lambda],a,p,e,x]],
-	 (*Keys geodesic velocities*)
-	 "vtg"->Function[{r},VtrgfunPlunge[r,a,p,e,x]],
-	 "vrg"->Function[{r},drgd\[Lambda]funPlunge[r,a,p,e,x]],
-	 "v\[Phi]g"->Function[{r},V\[Phi]rgfunPlunge[r,a,p,e,x]],
 	 (*Keys corrections trajectory*)
-	 "\[Delta]tpar"->Function[{r},RealSign[x]*\[Delta]tfunRPlungePar[r,a,p,e,x]],
-	 "\[Delta]rpar"->Function[{r},RealSign[x]*\[Delta]rfunRPlungePar[r,a,p,e,x]],
 	 "\[Psi]p"->Function[r,\[Psi]pPlunge[r,a,p,e,x]],
-	 "\[Delta]zort"->Function[{r},\[Delta]zfunPlunge[r,a,p,e,x]],
-	 "\[Delta]\[Phi]par"->Function[{r},RealSign[x]*\[Delta]\[Phi]funRPlungePar[r,a,p,e,x]],
-	 (*Keys corrections velocities*)
-	 "\[Delta]vtpar"->Function[{r},RealSign[x]*\[Delta]vtfunRPlungePar[r,a,p,e,x]],
-	 "\[Delta]vrpar"->Function[{r},RealSign[x]*\[Delta]vrfunRPlungePar[r,a,p,e,x]],
-	 "\[Delta]v\[Phi]par"->Function[{r},RealSign[x]*\[Delta]v\[Phi]funRPlungePar[r,a,p,e,x]]
+	 "\[Delta]zort"->Function[{r},\[Delta]zfunPlunge[r,a,p,e,x]]
 	|>
 ]
 
@@ -8594,47 +8454,44 @@ KerrNearEqSpinOrbitCorrRPlunge[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[Delta]EE,\[Del
 (*Plunge related to bound orbits*)
 
 
-KerrNearEqSpinOrbitCorrRPlungeBoundOrbit[a_, p_, e_, x_]:=Module[{EEg,Lzg,\[Delta]EE,\[Delta]Lz},
+KerrNearEqSpinOrbitCorrOrtPlungeBoundOrbit[a_, p_, e_, x_]:=Module[{EEg,Lzg},
 	(* geodesic constants of motion *)
 	EEg=EEgfun[a,p,e,x];
 	Lzg=Lzgfun[a,p,e,x];
-	(* spin correction constants of motion *)
-	\[Delta]EE=\[Delta]EEfunFT[a,p,e,x]+dEEdpfun[a,p,e,x]\[Delta]pfunRPer[a,p,e,x]+dEEdefun[a,p,e,x]\[Delta]efunRPer[a,p,e,x];
-	\[Delta]Lz=\[Delta]LzfunFT[a,p,e,x]+dLzdpfun[a,p,e,x]\[Delta]pfunRPer[a,p,e,x]+dLzdefun[a,p,e,x]\[Delta]efunRPer[a,p,e,x];
 	
 	(*The RealSign serves to match the sign convetion of generic orbits solutions in the limit z->0*)				
 	<|
 	 "OrbitalElements"->{a,p,e,x},
 	 "Eg"->EEg,
 	 "Lzg"->Lzg,
-	 "Es"->RealSign[x]*\[Delta]EE,
-	 "Jzs"->RealSign[x]*\[Delta]Lz,
-	 (*Shift separatrix*)
-	 "\[Delta]p"->RealSign[x]*\[Delta]pfunRPer[a,p,e,x],
-	 "\[Delta]e"->RealSign[x]*\[Delta]efunRPer[a,p,e,x],
 	 (*Shift frequencies*)
-	 "BLFrequenciesGeo"->Function[{r},\[CapitalOmega]\[Phi]gfun[r,a,p,e,x]],
-	 "BLFrequenciesCorrection"->Function[{r},RealSign[x]*\[Delta]\[CapitalOmega]\[Phi]funRPlungeBoundOrbit[r,a,p,e,x]],
 	 "BLPrecessionFrequency"->Function[{r},\[CapitalOmega]pfun[r,a,p,e,x]],
-	 "\[Delta]\[CapitalUpsilon]rhat"->RealSign[x]*\[Delta]\[CapitalUpsilon]rfunR[a,p,e,x]/\[CapitalUpsilon]rgfun[a,p,e,x],
-	 (*Keys geodesic trajectories*)
-	 "trg"->Function[{r},tgfunPlungeBoundOrbit[r,a,p,e,x]],
-	 "\[Phi]rg"->Function[{r},\[Phi]gfunPlungeBoundOrbit[r,a,p,e,x]],
-	 "rg"->Function[{\[Lambda]},rgfunPlungeBoundOrbit[\[Lambda],a,p,e,x]],
-	 (*Keys geodesic velocities*)
-	 "vtg"->Function[{r},Vtrgfun[r,a,p,e,x]],
-	 "vrg"->Function[{r},drgd\[Lambda]funPlungeBoundOrbit[r,a,p,e,x]],
-	 "v\[Phi]g"->Function[{r},V\[Phi]rgfun[r,a,p,e,x]],
 	 (*Keys corrections trajectory*)
-	 "\[Delta]tpar"->Function[{r},RealSign[x]*\[Delta]tfunRPlungeBoundOrbitPar[r,a,p,e,x]],
-	 "\[Delta]rpar"->Function[{r},RealSign[x]*\[Delta]rfunRPlungeBoundOrbitPar[r,a,p,e,x]],
 	 "\[Psi]p"->Function[{r},\[Psi]pPlungeBoundOrbit[r,a,p,e,x]],
-	 "\[Delta]zort"->Function[{r},\[Delta]zfunPlungeBoundOrbit[r,a,p,e,x]],
-	 "\[Delta]\[Phi]par"->Function[{r},RealSign[x]*\[Delta]\[Phi]funRPlungeBoundOrbitPar[r,a,p,e,x]],
-	 (*Keys corrections velocities*)
-	 "\[Delta]vtpar"->Function[{r},RealSign[x]*\[Delta]vtfunRPlungeBoundOrbitPar[r,a,p,e,x]],
-	 "\[Delta]vrpar"->Function[{r},RealSign[x]*\[Delta]vrfunRPlungeBoundOrbitPar[r,a,p,e,x]],
-	 "\[Delta]v\[Phi]par"->Function[{r},RealSign[x]*\[Delta]v\[Phi]funRPlungeBoundOrbitPar[r,a,p,e,x]]
+	 "\[Delta]zort"->Function[{r},\[Delta]zfunPlungeBoundOrbit[r,a,p,e,x]]
+	|>
+]
+
+
+(* ::Subsubsection::Closed:: *)
+(*Plunge related to bound orbits - double root*)
+
+
+KerrNearEqSpinOrbitCorrOrtPlungeBoundOrbitDoubleRoot[a_, p_, x_]:=Module[{EEg,Lzg},
+	(* geodesic constants of motion *)
+	EEg=EEgfun[a,p,0,x];
+	Lzg=Lzgfun[a,p,0,x];	
+	
+	(*The RealSign serves to match the sign convetion of generic orbits solutions in the limit z->0*)		
+	<|
+	 "OrbitalElements"->{a,p,x},
+	 "Eg"->EEg,
+	 "Lzg"->Lzg,
+	 (*Shift frequencies*)
+	 "BLPrecessionFrequency"->Function[{r},\[CapitalOmega]pfun[r,a,p,0,x]],
+	 (*Keys corrections trajectory*)
+	 "\[Psi]p"->Function[{r},\[Psi]pPlungeBoundOrbitDoubleRoot[r,a,p,x]],
+	 "\[Delta]zort"->Function[{r},\[Delta]zfunPlungeBoundOrbitDoubleRoot[r,a,p,x]]
 	|>
 ]
 
