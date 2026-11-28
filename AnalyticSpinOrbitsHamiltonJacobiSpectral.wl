@@ -2254,7 +2254,7 @@ V\[Phi]rgICr2gfun[wr_,a_,p_,e_,x_]:=Module[{EEg,Lzg,rg},
 ]
 
 
-(* ::Chapter::Closed:: *)
+(* ::Chapter:: *)
 (*Front-end*)
 
 
@@ -2332,11 +2332,11 @@ Module[{precsol,EEg,Lzg,\[CapitalUpsilon]tg,\[CapitalUpsilon]rg,\[CapitalUpsilon
 ]
 
 
-(* ::Section::Closed:: *)
+(* ::Section:: *)
 (*Near equatorial orbits - fixed constants of motion*)
 
 
-(* ::Subsection::Closed:: *)
+(* ::Subsection:: *)
 (*Fourier series expansion*)
 
 
@@ -2349,7 +2349,7 @@ Module[{precsol,EEg,Lzg,\[Delta]r1,\[Delta]r2,\[CapitalUpsilon]tg,\[CapitalUpsil
 	EEg=EEgfun[a,p,e,x];
 	Lzg=Lzgfun[a,p,e,x];
 	\[Delta]r1=\[Delta]r1funFC[a,p,e,x];
-	\[Delta]r2=\[Delta]r1funFC[a,p,e,x];
+	\[Delta]r2=\[Delta]r2funFC[a,p,e,x];
 		
 	(* spin correction constants of motion *)
 	\[Delta]EE=0;
